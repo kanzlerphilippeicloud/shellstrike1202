@@ -3,3 +3,8 @@ __pycache__/
 *.py[cod]
 *.blend1
 *.blend2
+build/
+native/build/
+native/vendor/
+*.dmg
+*.zip
