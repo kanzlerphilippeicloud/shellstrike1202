@@ -1,5 +1,7 @@
 # Shellstrike: Icefront
 
+> **Native macOS build:** Use `README_NATIVE.md` and build/open `build/macos/Shellstrike.app`. The native edition uses SDL3 + OpenGL and has the settings menu for player name, mouse/gamepad controls and graphics.
+
 A small original 3D first-person arena-shooter prototype built with Three.js. It borrows the fast, compact feel of classic arena shooters and kart battles, but uses original pilots, effects, shell projectiles, and arena geometry.
 
 ## Play
