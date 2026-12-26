@@ -34,7 +34,7 @@ This project includes a project-local OpenCode skill at `.opencode/skills/blende
 blender --background --python tools/blender/generate_characters.py
 ```
 
-The script generates editable `.blend` source files and `.glb` exports for two original pilot characters and the green shell prop in `assets/models/`. Until those exports are generated and integrated, the game uses its original procedural Three.js pilots.
+The script generates editable `.blend` source files and `.glb` exports for two original pilot characters and the green shell prop in `assets/models/`. The current game loads these GLB exports automatically and keeps its original procedural Three.js pilots and shell as fallbacks.
 
 ## Current build
 
