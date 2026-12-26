@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#080d16">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080d16'/%3E%3Ctext x='32' y='43' font-size='38' text-anchor='middle'%3E%E2%9D%84%3C/text%3E%3C/svg%3E">
     <meta name="description" content="Shellstrike: Icefront — ein eigenständiger 3D-Ego-Arena-Shooter mit Panzer-Projektilen.">
     <title>SHELLSTRIKE // ICEFRONT</title>
     <style>
@@ -436,7 +437,15 @@
                     if(p.bounces<=0){p.life=0;continue;}
                     p.bounces-=1;
                     const prev=pos.clone().subScaledVector(p.velocity,dt);
-                    if(outside||Math.abs(prev.x-touched.x)>((touched?.w||0)/2)){p.velocity.x*=-1;}else{p.velocity.z*=-1;}
+                    if (touched) {
+                        const hitX=Math.abs(prev.x-touched.x)-touched.w/2;
+                        const hitZ=Math.abs(prev.z-touched.z)-touched.d/2;
+                        if (hitX > hitZ) p.velocity.x*=-1;
+                        else p.velocity.z*=-1;
+                    } else if (outside) {
+                        if (Math.abs(pos.x)>WORLD.halfW-1) p.velocity.x*=-1;
+                        if (Math.abs(pos.z)>WORLD.halfD-1) p.velocity.z*=-1;
+                    }
                     pos.copy(prev).addScaledVector(p.velocity,dt);
                 }
                 if(p.isPlayer){
