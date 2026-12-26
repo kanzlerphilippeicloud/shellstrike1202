@@ -101,6 +101,7 @@
 
     <script type="module">
         import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+        import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js";
 
         const viewport = document.getElementById("viewport");
         const canvas = document.getElementById("gameCanvas");
@@ -224,6 +225,25 @@
             return { position: new THREE.Vector3(-19.6, 1.65, 0), hp: 3, ammo: 6, fire: 0, name: "YOU" };
         }
 
+        async function attachBlenderPilot(root, type) {
+            const file = type === "owl" ? "snow_owl_pilot.glb" : "frost_fox_pilot.glb";
+            try {
+                const loaded = await new GLTFLoader().loadAsync(`assets/models/${file}`);
+                const model = loaded.scene;
+                model.scale.setScalar(.86);
+                model.position.y = .02;
+                model.traverse(object => {
+                    if (object.isMesh) {
+                        object.castShadow = true;
+                        object.receiveShadow = true;
+                    }
+                });
+                root.add(model);
+            } catch (error) {
+                console.info(`Procedural pilot fallback active for ${file}.`, error);
+            }
+        }
+
         function createPilot(color, accent, type, name, x, z) {
             const root = new THREE.Group();
             root.position.set(x, 0, z);
@@ -250,6 +270,7 @@
             shellPack.scale.set(.9,.72,.6); shellPack.position.set(0,.65,.5); root.add(shellPack);
             const label = makeNameSprite(name);
             label.position.set(0, 1.75, 0); root.add(label);
+            attachBlenderPilot(root, type);
             scene.add(root);
             return { root, x, z, hp: 3, fire: 1 + Math.random(), color, accent, name, strafe: Math.random() > .5 ? 1 : -1, radius: .62 };
         }
@@ -275,6 +296,13 @@
             center.position.y = .1; group.add(center);
             const ring = new THREE.Mesh(new THREE.TorusGeometry(.17,.018,4,10), mat(0x294b38,.5));
             ring.rotation.x = Math.PI / 2; ring.position.y = .01; group.add(ring);
+            new GLTFLoader().loadAsync("assets/models/green_shell.glb").then(loaded => {
+                const model = loaded.scene;
+                model.scale.setScalar(.7);
+                model.position.y = -.05;
+                model.traverse(object => { if (object.isMesh) { object.castShadow=true; object.receiveShadow=true; } });
+                group.add(model);
+            }).catch(error => console.info("Procedural shell fallback active.", error));
             group.position.copy(position);
             scene.add(group);
             projectiles.push({ mesh:group, velocity:direction.clone().multiplyScalar(isPlayer ? 19 : 9), owner, isPlayer, bounces:1, life:3, radius:.38 });
